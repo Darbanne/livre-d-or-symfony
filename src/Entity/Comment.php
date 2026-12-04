@@ -33,6 +33,7 @@ class Comment
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $photoFilename = null;
 
+
     public function getId(): ?int
     {
         return $this->id;
@@ -109,4 +110,5 @@ class Comment
 
         return $this;
     }
+
 }
