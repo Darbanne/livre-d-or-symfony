@@ -1,4 +1,8 @@
 
+###> uploads/ ###
+/public/uploads
+###< uploads/ ###
+
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
