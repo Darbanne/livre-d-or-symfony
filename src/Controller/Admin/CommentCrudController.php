@@ -50,7 +50,7 @@ class CommentCrudController extends AbstractCrudController
            ->onlyOnIndex();
 
         $createdAt = DateTimeField::new('CreatedAt')->setFormTypeOptions([
-                'years' => range(date('Y'), date('Y') + 5),
+                'years' => range(date('Y'),date('Y') + 5),
                 'widget' => 'single_text',
         ]);
        if (Crud::PAGE_EDIT === $pageName) {
