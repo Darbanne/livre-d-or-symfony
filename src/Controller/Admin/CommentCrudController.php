@@ -48,6 +48,7 @@ class CommentCrudController extends AbstractCrudController
            ->setBasePath('/uploads/photos')
            ->setLabel('Photo')
            ->onlyOnIndex();
+       yield TextField::new('state');
 
         $createdAt = DateTimeField::new('CreatedAt')->setFormTypeOptions([
                 'years' => range(date('Y'),date('Y') + 5),
