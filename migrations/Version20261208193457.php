@@ -20,7 +20,7 @@ final class Version20261208193457 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE comment ADD state VARCHAR(255) DEFAULT \'submitted\' NOT NULL');
+        $this->addSql('ALTER TABLE comment ADD state VARCHAR(255) DEFAULT \'submitted\' ');
         $this->addSql("UPDATE comment SET state ='published' ");
     }
 
