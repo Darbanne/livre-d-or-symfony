@@ -26,7 +26,7 @@ class CommentMessageHandler
         #[Autowire('%admin_email%')] private string $adminEmail,
         private ImageOptimizer $imageOptimizer,
         #[Autowire('%photo_dir%')] private string $photoDir,
-        private ?loggerInterface $logger = null
+        private ?LoggerInterface $logger = null
     ){
     }
 
@@ -37,7 +37,7 @@ class CommentMessageHandler
             return;
         }
        if ($this->commentStateMachine->can($comment,'accept')){
-          $transition  = 'ready' ;
+          $transition  = 'accept';
           $this->commentStateMachine->apply($comment,$transition);
           $this->entityManager->flush();
           $this->bus->dispatch($message);

@@ -41,14 +41,14 @@ final class AdminController extends AbstractController
             return new Response('Comment already reviewed or not in the right state.');
         }
 
-        $comment->apply($comment, $transition);
+        $commentStateMachine->apply($comment, $transition);
         $this->entityManager->flush();
 
         if ($accepted) {
             $this->bus->dispatch(new CommentMessage($comment->getId()));
         }
 
-        return new Response($this->twig->render('admin/comment/review.html.twig', [
+        return new Response($this->twig->render('admin/review.html.twig', [
             'transition' => $transition,
             'comment' => $comment,
         ]));

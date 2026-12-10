@@ -2,7 +2,7 @@
 
 namespace App;
 
-use Imagine\Gd\Image;
+use Imagine\Gd\Imagine;
 use Imagine\Image\Box;
 
 class ImageOptimizer
@@ -10,10 +10,10 @@ class ImageOptimizer
     private  const MAX_WIDTH = 200;
     private  const MAX_HEIGHT = 150;
 
-    private readonly Image $image;
+    private readonly Imagine $image;
 
     public function __construct(){
-        $this->image = new Image();
+        $this->image = new Imagine();
     }
 
     public function resize(string $filename): void{
@@ -27,7 +27,7 @@ class ImageOptimizer
             $width = $height * $ratio;
         }
         else{
-            $height = $width * $ratio;
+            $height = $width / $ratio;
         }
 
         $photo = $this->image->open($filename);

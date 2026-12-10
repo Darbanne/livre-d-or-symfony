@@ -40,7 +40,7 @@ class Comment
     private ?string $photoFilename = null;
 
     #[ORM\Column(length: 255, options: ['default' => 'submitted'])]
-    private ?string $state = null;
+    private ?string $state = 'submitted';
 
 
     public function getId(): ?int
