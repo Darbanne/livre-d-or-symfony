@@ -36,6 +36,15 @@ final class ConferenceController extends AbstractController
       ]);
     }
 
+    #[Cache(smaxage: 3600)]
+    #[Route('/conference_header', name: 'confere_header')]
+    public function confereHeader(ConferenceRepository $conferenceRepository): Response
+    {
+        return  $this->render('conference/header.html.twig', [
+            'conferences' => $conferenceRepository->findAll(),
+        ]);
+    }
+
     #[Route("/conference/{slug:conference}", name: 'conference')]
     public function show(
         Request $request,
