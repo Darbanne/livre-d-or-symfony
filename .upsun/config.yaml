@@ -5,6 +5,8 @@ routes:
 services:
     database:
         type: postgresql:16
+    files:
+        type: network-storage:2.0
 
 applications:
     app:
@@ -41,7 +43,7 @@ applications:
         mounts:
             "/var/cache": { source: instance, source_path: var/cache }
             "/var/share": { source: storage, source_path: var/share }
-            "/public/uploads": { source: storage , source_path: uploads}
+            "/public/uploads": { source: service, service: files , source_path: uploads}
 
 
         relationships:
